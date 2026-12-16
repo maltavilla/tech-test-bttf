@@ -10,33 +10,88 @@ Ce fichier fixe le contexte, les règles et les décisions du projet. Toute nouv
 
 ## 2. Énoncé
 
-L'équipe de production de _Back to the Future_ passe un accord avec une boutique de DVD (en 2000) :
+Texte reçu, cité mot pour mot. C'est la référence de toute décision : ne jamais le reformuler.
 
-- Le DVD d'un volet de la saga vaut **15 €**.
-- Achat de **2 volets différents** : **10 %** de réduction sur l'ensemble des DVD « Back to the Future » achetés.
-- Achat de **3 volets différents** : **20 %** de réduction sur l'ensemble des DVD « Back to the Future » achetés.
-- Les autres films coûtent **20 €** chacun.
-
-Application web attendue :
-
-- **Entrée** : un panier saisi sous forme de texte, avec le nom des films achetés (un par ligne).
-- **Sortie** : le prix de la commande.
-- Le rendu peut rester minimaliste tant qu'il est clair que le programme lit le format d'entrée et applique les règles.
-- Exécutable sur Node, une JVM ou Python (ici Node).
-- Quelqu'un qui a le SDK adéquat doit pouvoir lancer, utiliser et maintenir le programme facilement.
-- La solution est réalisée comme pour un client et pose les bases de travail de l'équipe qui la reprendra.
-
-### Exemples (repris dans les tests)
-
-Dans le panier saisi, chaque titre est sur sa propre ligne. Les virgules du tableau servent seulement à la lisibilité.
-
-| #   | Panier                                                                                 | Total (€)                |
-| --- | -------------------------------------------------------------------------------------- | ------------------------ |
-| 1   | Back to the Future 1, Back to the Future 2, Back to the Future 3                       | 36                       |
-| 2   | Back to the Future 1, Back to the Future 3                                             | 27                       |
-| 3   | Back to the Future 1                                                                   | 15                       |
-| 4   | Back to the Future 1, Back to the Future 2, Back to the Future 3, Back to the Future 2 | 48 (= 15 × 4 × 0,8)      |
-| 5   | Back to the Future 1, Back to the Future 2, Back to the Future 3, La chèvre            | 56 (= 15 × 3 × 0,8 + 20) |
+> **Note avant de commencer : la solution doit être faite comme si elle était réalisée pour un client et doit poser les bonnes bases de travail de votre future équipe. Elle doit être exemplaire.**
+>
+> L'équipe de production de Back to the Future voudrait remettre au goût du jour sa saga avec une technique marketing imparable :
+>
+> Revenir dans le passé, en 2000 ! Et passer un deal super smart avec une boutique de vente de DVD (on espère que vous vous rappelez encore ce que c'est...) avec une promo qui déchire :
+>
+> - Le DVD d'un volet de la saga vaut 15 €
+> - Pour l'achat de 2 volets DIFFÉRENTS de la saga, on applique une réduction de 10 % sur l'ensemble des DVDs "Back to the Future" achetés
+> - Pour l'achat de 3 volets DIFFÉRENTS de la saga, on applique une réduction de 20 % sur l'ensemble des DVDs "Back to the Future" achetés
+>
+> La boutique de DVDs vend également d'autres films qui coûtent chacun 20 €.
+>
+> L'équipe de production vous charge d'écrire une Web App qui aura le comportement suivant :
+>
+> - On pourra saisir un panier sous forme de texte qui contient le nom des films achetés
+> - En sortie, le prix de la commande
+>
+> Vous êtes libre de montrer le résultat de la manière qui vous convient et cela peut rester très minimaliste, tant qu'il est clair que le programme sait lire le format d'entrée et qu'il suit bien les règles spécifiées. Néanmoins, comme indiqué en début d’énoncé, ce code devra être traité comme si vous l’initiiez pour votre future équipe.
+>
+> Vous pourrez choisir le langage qui vous paraîtra le plus pertinent (dans lequel vous êtes à l'aise, c'est mieux), et qui devra pouvoir s'exécuter sur Node, une JVM ou Python. Vous vous assurerez que le projet livré permette à quelqu'un ayant le SDK adéquat de lancer, utiliser et maintenir votre programme aisément. En résumé, le code doit être de très bonne qualité.
+>
+> Lors de l’éventuel entretien, venez avec votre code sur votre PC (pour vous permettre d’avoir un support sur lequel vous avez la main).
+>
+> **Quelques exemples d’entrées et sortie**
+>
+> **Exemple n°1**
+>
+> ```text
+> Entrée :
+> Back to the Future 1
+> Back to the Future 2
+> Back to the Future 3
+> Sortie :
+> 36
+> ```
+>
+> **Exemple n°2**
+>
+> ```text
+> Entrée :
+> Back to the Future 1
+> Back to the Future 3
+> Sortie :
+> 27
+> ```
+>
+> **Exemple n°3 :**
+>
+> ```text
+> Entrée :
+> Back to the Future 1
+> Sortie :
+> 15
+> ```
+>
+> **Exemple n°4 :**
+>
+> ```text
+> Entrée :
+> Back to the Future 1
+> Back to the Future 2
+> Back to the Future 3
+> Back to the Future 2
+> Sortie :
+> 48
+> Explication : ((15*4)*0.8) = 48
+> ```
+>
+> **Exemple n°5**
+>
+> ```text
+> Entrée :
+> Back to the Future 1
+> Back to the Future 2
+> Back to the Future 3
+> La chèvre
+> Sortie :
+> 56
+> Explication : ((15*3)*0.8)+20 = 56
+> ```
 
 ## 3. Règle d'or
 
