@@ -6,11 +6,13 @@ import { App } from "./App";
 afterEach(cleanup);
 
 async function typeCart(lines: string[]) {
+  const user = userEvent.setup();
   render(<App />);
-  await userEvent.type(
+  await user.type(
     screen.getByLabelText("Panier, un film par ligne"),
     lines.join("{enter}"),
   );
+  return user;
 }
 
 // Each table row as one line of text. Intl puts a no-break space before "€":
