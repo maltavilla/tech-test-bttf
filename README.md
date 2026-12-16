@@ -33,27 +33,17 @@ La CI GitHub Actions lance lint, tests et build à chaque push.
 
 Exemple : Back to the Future 1, 2 et 3, plus La chèvre, donne 15 × 3 × 0,8 + 20 = 56 €.
 
-## Décisions et hypothèses
+## Décisions
 
-Chaque décision importante a sa fiche dans [`docs/decisions/`](docs/decisions/) : contexte, décision, conséquences.
+Chaque décision a sa fiche dans [`docs/decisions/`](docs/decisions/) : contexte, décision, conséquences. C'est la seule source : ce README et `CONTRIBUTING.md` y renvoient sans la recopier.
 
-### Décisions produit
-
-- **Titres reconnus** : « Back to the Future N » et « BTTF N », la forme courte, en chiffres ou en chiffres romains, avec ou sans « Part » comme sur les boîtiers ; « Back to the Future » seul est le volet 1. Le titre français (« Retour vers le futur 2 ») est facturé comme autre film, et le détail ligne par ligne le montre au vendeur. [ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md)
-- **Majuscules, espaces et ponctuation** : sans effet. Le vendeur n'est pas pénalisé par sa frappe.
-- **Lignes vides** : ignorées.
-- **Titre inconnu** (faute de frappe, « Back to the Future 4 ») : autre film à 20 €, comme le prévoit l'énoncé, avec un badge gris dans le détail.
-- **Quantités** : un film par ligne, pas de syntaxe « 2x ».
-- **Panier vide** : 0 €.
-- **Affichage** : « 36,00 € » plutôt que « 36 », avec le détail du calcul, car un total peut ne pas être entier (40,50 €).
-- **Arrondi** : la remise est arrondie au centime le plus proche, une seule fois, sur le sous-total de la saga ; un demi-centime profite au client. [ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md)
-
-### Décisions techniques
-
-- **Vite plutôt que Next.js** : outil interne sur une seule page, sans référencement ni rendu serveur. [ADR 0001](docs/decisions/0001-use-vite-instead-of-nextjs.md)
-- **Prix en centimes** : tous les montants sont des entiers, convertis en euros seulement à l'affichage, pour éviter les erreurs d'arrondi des nombres à virgule. [ADR 0002](docs/decisions/0002-store-prices-in-cents.md)
-- **Prix et paliers dans `catalog.ts`** : un changement de tarif se fait en une ligne, sans toucher au calcul. [ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)
-- **Tailwind CSS** : un écran sobre, stylé avec la palette par défaut, sans feuille de style maison. [ADR 0006](docs/decisions/0006-style-with-tailwind.md)
+- [0001. Utiliser Vite plutôt que Next.js](docs/decisions/0001-use-vite-instead-of-nextjs.md)
+- [0002. Stocker les prix en centimes](docs/decisions/0002-store-prices-in-cents.md)
+- [0003. Ne reconnaître que « Back to the Future N »](docs/decisions/0003-recognize-only-back-to-the-future-n.md), remplacée par la 0007
+- [0004. Arrondir la remise au centime le plus proche](docs/decisions/0004-round-discount-to-nearest-cent.md)
+- [0005. Centraliser les prix et les paliers dans catalog.ts](docs/decisions/0005-centralize-pricing-in-catalog.md)
+- [0006. Styler l'interface avec Tailwind CSS](docs/decisions/0006-style-with-tailwind.md)
+- [0007. Reconnaître les titres des boîtiers et la forme courte](docs/decisions/0007-recognize-box-titles-and-short-form.md)
 
 ## Structure du projet
 
@@ -84,7 +74,7 @@ Les tests reprennent les exemples du client avec les tarifs actuels : après un 
 
 ## Comment j'ai travaillé
 
-- **Cadrage** : j'ai relevé les zones floues de l'énoncé et tranché chaque point. Les décisions sont écrites dans les ADR et dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Cadrage** : j'ai relevé les zones floues de l'énoncé et tranché chaque point. Les décisions sont écrites dans les ADR.
 - **Tests** : écrits avant le code, à partir des exemples du client et des cas limites. Chaque test a été vérifié en cassant volontairement le code qu'il protège, pour s'assurer qu'il peut échouer.
 - **Relecture** : tout le code et les tests sont relus avant la livraison.
 
@@ -103,7 +93,7 @@ Proposées au client, non construites :
 - **Commits** : un sujet par commit, au format Conventional Commits (`feat`, `fix`, `test`, `docs`, `chore`, `refactor`), titre en anglais à l'impératif et de moins de 72 caractères.
 - **Tests** : `npm test`. Un test vérifie un seul comportement, décrit dans son nom. Avant de le garder, cassez le code qu'il protège et vérifiez qu'il échoue.
 - **Avant de pousser** : `npm run lint`, `npm test` et `npm run build` doivent passer.
-- **Nouvelle décision** : une fiche numérotée dans `docs/decisions/`, au même format que les autres, puis un résumé dans ce README et dans la section 7 de `CONTRIBUTING.md`.
+- **Nouvelle décision** : une fiche numérotée dans `docs/decisions/`, au même format que les autres, puis un lien dans la section « Décisions » de ce README. Une décision qui change donne une nouvelle fiche ; l'ancienne reste, marquée « remplacée ».
 - **Changement de comportement** : une ligne dans le [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licence

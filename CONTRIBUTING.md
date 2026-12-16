@@ -1,6 +1,6 @@
 # Contribuer au calculateur de prix DVD « Back to the Future »
 
-Ce fichier fixe le contexte, les règles et les décisions du projet. Toute nouvelle décision est ajoutée à la section 7 et fait l'objet d'une ADR dans `docs/decisions/`.
+Ce fichier fixe le contexte et les règles du projet. Toute nouvelle décision fait l'objet d'une ADR dans `docs/decisions/`, seule source des décisions (section 7).
 
 ## 1. Contexte
 
@@ -95,7 +95,7 @@ Texte reçu, cité mot pour mot. C'est la référence de toute décision : ne ja
 
 ## 3. Règle d'or
 
-Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix assumé dans le README.
+Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix assumé dans une ADR.
 
 - Minimaliste ne veut pas dire bâclé : peu de fichiers et peu d'abstractions, mais une séparation nette en trois blocs (lecture du panier, calcul du prix, affichage).
 - Chaque fichier se lit en une minute.
@@ -116,7 +116,7 @@ Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix as
 
 Node 26 (LTS), fixé par `.nvmrc` et le champ `engines` du `package.json`.
 
-**Pas de Next.js** : l'utilisateur est le vendeur, derrière son comptoir. C'est un outil interne de caisse, pas un site public : pas de référencement, pas de rendu serveur, pas de routes multiples. Une application monopage Vite suffit. Voir [ADR 0001](docs/decisions/0001-use-vite-instead-of-nextjs.md).
+Pas de Next.js : [ADR 0001](docs/decisions/0001-use-vite-instead-of-nextjs.md).
 
 Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 
@@ -166,27 +166,11 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 3. **Choisir la remise** : 1 volet → 0 %, 2 volets → 10 %, 3 volets → 20 %.
 4. **Total** = (nombre de DVD de la saga × 15 €, moins la remise) + (nombre d'autres films × 20 €).
 
-**Argent en centimes** : tous les calculs se font en entiers (1500 centimes au lieu de 15,00 €), la conversion en euros se fait uniquement à l'affichage. Les nombres à virgule donnent des erreurs d'arrondi (`0.1 + 0.2 = 0.30000000000000004`). Voir [ADR 0002](docs/decisions/0002-store-prices-in-cents.md).
+Montants en centimes ([ADR 0002](docs/decisions/0002-store-prices-in-cents.md)), remise arrondie au centime ([ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md)), prix et paliers dans `catalog.ts` ([ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)), titres reconnus ([ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md)).
 
-**Arrondi de la remise** : à 15 €, les remises de 10 % et 20 % tombent toujours juste. Si un prix change, la remise est arrondie au centime le plus proche, une seule fois, sur le sous-total de la saga. Voir [ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md).
+## 7. Décisions
 
-**Paliers déclaratifs** : les paliers de remise sont une table dans `catalog.ts` (nombre de volets différents → pourcentage). Ajouter un volet 4 ou changer un prix revient à modifier une ligne, sans toucher au calcul. Voir [ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md).
-
-## 7. Décisions et hypothèses
-
-Chaque point flou de l'énoncé est tranché ici et repris dans le README, section « Décisions et hypothèses ». Format : constat → hypothèse → choix → évolution possible. Tous les points ci-dessous sont validés par le mainteneur.
-
-1. **Qui fait évoluer les prix ?** L'énoncé ne le précise pas. Hypothèse : des changements rares, faits par l'équipe technique. Choix : volets, prix et paliers centralisés dans `catalog.ts`, une modification = une ligne ([ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)). Évolution : une interface d'administration si le client veut gérer ses prix lui-même.
-2. **Titres reconnus** : « Back to the Future N » et « BTTF N » (la forme courte), N étant le numéro d'un volet du catalogue, en chiffres ou en chiffres romains, avec ou sans « Part » comme sur les boîtiers ; « Back to the Future » seul est le volet 1. Le titre français (« Retour vers le futur 2 ») est un autre film ([ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md), qui remplace l'ADR 0003). Évolution : accepter le titre français.
-3. **Majuscules, espaces et ponctuation** : « back to the future 1 », « B.T.T.F. 1 » ou des espaces en début, en fin ou multiples sont reconnus comme le volet 1. Le vendeur ne doit pas être pénalisé par sa frappe.
-4. **Lignes vides** : ignorées.
-5. **Titre non reconnu** (faute de frappe, « Back to the Future 4 ») : compté comme un autre film à 20 €, conformément à l'énoncé (« les autres films coûtent 20 € »). L'interface affiche le détail ligne par ligne, ce qui permet au vendeur de repérer une erreur. Évolution : suggérer une correction (« vouliez-vous dire… ? »).
-6. **Quantités** : un film par ligne, pas de syntaxe « 2x ». C'est le format décrit par l'énoncé.
-7. **Panier vide** : total de 0 €.
-8. **Format de sortie** : l'énoncé affiche « 36 ». L'interface affiche « 36,00 € » avec le détail : sous-total de la saga, remise appliquée, autres films, total. Un total non entier est possible (Back to the Future 1 deux fois et Back to the Future 2 : 45 € moins 10 % = 40,50 €).
-9. **Arrondi de la remise** : à 15 €, la remise tombe toujours juste en centimes, mais plus forcément si un prix change (10 % de 2 volets à 12,99 € = 259,8 centimes). Choix : remise arrondie au centime le plus proche, une seule fois, sur le sous-total de la saga ([ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md)).
-10. **Type d'application** : outil interne de caisse, donc pas d'enjeu de référencement ([ADR 0001](docs/decisions/0001-use-vite-instead-of-nextjs.md)).
-11. **Rendu** : l'énoncé accepte un rendu minimaliste, et l'utilisateur est un vendeur. Choix : un écran sobre et lisible plutôt qu'une identité visuelle forte, stylé avec Tailwind CSS et sa palette par défaut ([ADR 0006](docs/decisions/0006-style-with-tailwind.md)).
+Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par décision, et le README en tient l'index. C'est la seule source : ne pas les recopier ici ni ailleurs. Avant de changer un comportement, lire l'ADR qui le décide ; pour une nouvelle décision, ajouter une ADR.
 
 ## 8. Cas de test obligatoires
 
@@ -242,7 +226,8 @@ Une autre équipe doit pouvoir reprendre et faire évoluer le projet. Code, test
 
 - Une ADR par décision importante, dans `docs/decisions/` : contexte, décision, conséquences, une dizaine de lignes au plus.
 - Fichiers numérotés : `0001-use-vite-instead-of-nextjs.md`, `0002-store-prices-in-cents.md`, etc.
-- Toute nouvelle décision importante prise en cours de route donne lieu à une nouvelle ADR. Elle est aussi ajoutée à la section 7 de ce fichier et résumée dans le README, qui renvoie vers l'ADR.
+- Toute nouvelle décision importante prise en cours de route donne lieu à une nouvelle ADR, ajoutée à l'index « Décisions » du README : un lien, sans résumé.
+- Une décision qui change donne une nouvelle ADR, qui dit pourquoi. L'ancienne reste, avec le statut « remplacée par l'ADR 00NN ».
 
 ### Versionnage
 
