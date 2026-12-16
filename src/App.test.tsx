@@ -23,6 +23,12 @@ function tableLines() {
   );
 }
 
+// The total sits outside the table, in a region that screen readers
+// announce when it changes.
+function totalText() {
+  return screen.getByRole("status").textContent?.replace(/\s+/g, " ");
+}
+
 describe("App", () => {
   it("shows the price breakdown of the typed cart", async () => {
     await typeCart([
@@ -35,7 +41,7 @@ describe("App", () => {
     expect(tableLines()).toContain("Sous-total saga 45,00 €");
     expect(tableLines()).toContain("Remise de 20 % sur la saga -9,00 €");
     expect(tableLines()).toContain("Autres films 20,00 €");
-    expect(tableLines()).toContain("Total 56,00 €");
+    expect(totalText()).toBe("Total 56,00 €");
   });
 
   it("shows how each line of the cart was read", async () => {

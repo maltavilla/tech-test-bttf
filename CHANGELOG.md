@@ -12,6 +12,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Modifié
 
+- Sur téléphone, le total reste visible en bas de l'écran ; il était sous le détail, hors de l'écran. Les lecteurs d'écran l'annoncent quand il change.
 - Le projet tourne sur Node 22, 24 et 26, et plus seulement sur Node 26 ; la CI vérifie les trois versions.
 
 ### Corrigé

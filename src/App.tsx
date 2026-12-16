@@ -19,7 +19,7 @@ export function App() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="min-h-screen bg-slate-100 pb-32 text-slate-900 md:pb-0">
       <main className="mx-auto max-w-5xl px-4 py-10">
         <header className="mb-8">
           <p className="text-sm font-semibold text-amber-700">Caisse</p>
@@ -108,21 +108,23 @@ export function App() {
                   label="Autres films"
                   amount={price.otherMoviesSubtotal}
                 />
-                <tr className="border-t border-slate-200 text-2xl font-bold">
-                  <th scope="row" colSpan={2} className="pt-4">
-                    Total
-                  </th>
-                  <td className="pt-4 text-right whitespace-nowrap tabular-nums">
-                    {formatPrice(price.total)}
-                  </td>
-                </tr>
               </tfoot>
             </table>
-            {linesToCheck > 0 && (
-              <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">
-                {linesToCheckWarning(linesToCheck)}
+            {/* Fixed at the bottom of small screens, so that the total stays in view. */}
+            <div
+              role="status"
+              className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:static md:mt-2 md:px-0 md:pt-4 md:pb-0 md:shadow-none"
+            >
+              <p className="flex items-baseline justify-between text-2xl font-bold">
+                <span>Total</span>{" "}
+                <span className="tabular-nums">{formatPrice(price.total)}</span>
               </p>
-            )}
+              {linesToCheck > 0 && (
+                <p className="mt-2 rounded-lg bg-red-50 p-2 text-sm text-red-800">
+                  {linesToCheckWarning(linesToCheck)}
+                </p>
+              )}
+            </div>
           </section>
         </div>
       </main>
