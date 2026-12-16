@@ -1,6 +1,6 @@
 # 0003. Ne reconnaître que « Back to the Future N »
 
-Statut : acceptée, 2026-12-11
+Statut : acceptée le 2026-12-11, remplacée par l'[ADR 0007](0007-recognize-box-titles-and-short-form.md) le 2026-12-16
 
 ## Contexte
 

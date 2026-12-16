@@ -39,8 +39,8 @@ Chaque décision importante a sa fiche dans [`docs/decisions/`](docs/decisions/)
 
 ### Décisions produit
 
-- **Titres reconnus** : seul « Back to the Future N » compte comme un volet. « BTTF 1 », « Back to the Future II » ou « Retour vers le futur 2 » sont facturés comme autres films, et le détail ligne par ligne le montre au vendeur. [ADR 0003](docs/decisions/0003-recognize-only-back-to-the-future-n.md)
-- **Majuscules et espaces** : sans effet. Le vendeur n'est pas pénalisé par sa frappe.
+- **Titres reconnus** : « Back to the Future N » et « BTTF N », la forme courte, en chiffres ou en chiffres romains, avec ou sans « Part » comme sur les boîtiers ; « Back to the Future » seul est le volet 1. Le titre français (« Retour vers le futur 2 ») est facturé comme autre film, et le détail ligne par ligne le montre au vendeur. [ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md)
+- **Majuscules, espaces et ponctuation** : sans effet. Le vendeur n'est pas pénalisé par sa frappe.
 - **Lignes vides** : ignorées.
 - **Titre inconnu** (faute de frappe, « Back to the Future 4 ») : autre film à 20 €, comme le prévoit l'énoncé, avec un badge gris dans le détail.
 - **Quantités** : un film par ligne, pas de syntaxe « 2x ».
@@ -93,7 +93,7 @@ Les tests reprennent les exemples du client avec les tarifs actuels : après un 
 Proposées au client, non construites :
 
 - Interface d'administration des prix et des remises, si le client veut les gérer lui-même.
-- Reconnaissance d'autres formes de titres : « BTTF 1 », chiffres romains, titre français.
+- Reconnaissance du titre français : « Retour vers le futur ».
 - Suggestion de correction pour un titre inconnu (« vouliez-vous dire… ? »).
 - Saisie par scan de code-barres.
 - Historique des ventes.

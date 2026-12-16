@@ -146,7 +146,8 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
     │   ├── parse-cart.ts     # texte saisi → liste de films typés
     │   ├── parse-cart.test.ts
     │   ├── compute-price.ts  # liste de films → détail du prix, en centimes
-    │   └── compute-price.test.ts
+    │   ├── compute-price.test.ts
+    │   └── brief-examples.test.ts  # exemples de l'énoncé, du texte saisi au total
     ├── format-price.ts       # centimes → « 40,50 € »
     ├── App.tsx               # saisie et affichage du détail
     ├── App.test.tsx
@@ -176,10 +177,10 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 Chaque point flou de l'énoncé est tranché ici et repris dans le README, section « Décisions et hypothèses ». Format : constat → hypothèse → choix → évolution possible. Tous les points ci-dessous sont validés par le mainteneur.
 
 1. **Qui fait évoluer les prix ?** L'énoncé ne le précise pas. Hypothèse : des changements rares, faits par l'équipe technique. Choix : volets, prix et paliers centralisés dans `catalog.ts`, une modification = une ligne ([ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)). Évolution : une interface d'administration si le client veut gérer ses prix lui-même.
-2. **Titres reconnus** : seul « Back to the Future N » est reconnu comme un volet, N étant le numéro d'un volet du catalogue. « BTTF 1 », les chiffres romains (« Back to the Future II ») et le titre français (« Retour vers le futur 2 ») sont des autres films ([ADR 0003](docs/decisions/0003-recognize-only-back-to-the-future-n.md)). Évolution : accepter ces formes.
-3. **Majuscules et espaces** : « back to the future 1 », « Back to the Future 1 » ou des espaces en début, en fin ou multiples sont reconnus comme le volet 1. Le vendeur ne doit pas être pénalisé par sa frappe.
+2. **Titres reconnus** : « Back to the Future N » et « BTTF N » (la forme courte), N étant le numéro d'un volet du catalogue, en chiffres ou en chiffres romains, avec ou sans « Part » comme sur les boîtiers ; « Back to the Future » seul est le volet 1. Le titre français (« Retour vers le futur 2 ») est un autre film ([ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md), qui remplace l'ADR 0003). Évolution : accepter le titre français.
+3. **Majuscules, espaces et ponctuation** : « back to the future 1 », « B.T.T.F. 1 » ou des espaces en début, en fin ou multiples sont reconnus comme le volet 1. Le vendeur ne doit pas être pénalisé par sa frappe.
 4. **Lignes vides** : ignorées.
-5. **Titre non reconnu** (faute de frappe, « Back to the Future 4 », « Back to the Future » sans numéro) : compté comme un autre film à 20 €, conformément à l'énoncé (« les autres films coûtent 20 € »). L'interface affiche le détail ligne par ligne, ce qui permet au vendeur de repérer une erreur. Évolution : suggérer une correction (« vouliez-vous dire… ? »).
+5. **Titre non reconnu** (faute de frappe, « Back to the Future 4 ») : compté comme un autre film à 20 €, conformément à l'énoncé (« les autres films coûtent 20 € »). L'interface affiche le détail ligne par ligne, ce qui permet au vendeur de repérer une erreur. Évolution : suggérer une correction (« vouliez-vous dire… ? »).
 6. **Quantités** : un film par ligne, pas de syntaxe « 2x ». C'est le format décrit par l'énoncé.
 7. **Panier vide** : total de 0 €.
 8. **Format de sortie** : l'énoncé affiche « 36 ». L'interface affiche « 36,00 € » avec le détail : sous-total de la saga, remise appliquée, autres films, total. Un total non entier est possible (Back to the Future 1 deux fois et Back to the Future 2 : 45 € moins 10 % = 40,50 €).
@@ -199,12 +200,19 @@ Chaque point flou de l'énoncé est tranché ici et repris dans le README, secti
 - Deux exemplaires de chacun des 3 volets → 72 €.
 - Remise arrondie au centime le plus proche quand elle ne tombe pas juste.
 
+**Exemples de l'énoncé (`brief-examples.test.ts`)**
+
+- Les 5 exemples saisis comme l'énoncé les écrit (« Back to the Future 1 »), du texte au total.
+
 **Lecture du panier (`parse-cart.test.ts`)**
 
+- Forme courte « BTTF N ».
+- Titres des boîtiers : « Back to the Future », « Back to the Future Part II », « Back to the Future Part III ».
+- Chiffres romains et ponctuation.
 - Majuscules et minuscules.
 - Espaces en début, en fin et multiples.
 - Lignes vides ignorées.
-- Titre non reconnu → autre film.
+- Titre non reconnu → autre film, y compris « Back to the Future 12 », « Coffret Back to the Future 1 » et « BTTF » seul.
 
 **Interface (`App.test.tsx`)**
 

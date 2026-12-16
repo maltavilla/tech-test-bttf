@@ -39,9 +39,10 @@ describe("App", () => {
   });
 
   it("shows how each line of the cart was read", async () => {
-    await typeCart(["back to the future 1", "La chèvre"]);
+    await typeCart(["back to the future 1", "BTTF 2", "La chèvre"]);
 
     expect(tableLines()).toContain("Back to the Future 1 Saga 15,00 €");
+    expect(tableLines()).toContain("Back to the Future 2 Saga 15,00 €");
     expect(tableLines()).toContain("La chèvre Autre film 20,00 €");
   });
 });

@@ -68,12 +68,45 @@ describe("parseCart", () => {
     ]);
   });
 
+  it("recognizes the BTTF short form", () => {
+    expect(parseCart("BTTF 1\nBTTF 2\nBTTF 3")).toEqual([
+      { kind: "saga", episode: 1 },
+      { kind: "saga", episode: 2 },
+      { kind: "saga", episode: 3 },
+    ]);
+  });
+
+  it("recognizes the titles printed on the boxes", () => {
+    const cart =
+      "Back to the Future\nBack to the Future Part II\nBack to the Future Part III";
+
+    expect(parseCart(cart)).toEqual([
+      { kind: "saga", episode: 1 },
+      { kind: "saga", episode: 2 },
+      { kind: "saga", episode: 3 },
+    ]);
+  });
+
+  it("recognizes episode numbers in Roman numerals", () => {
+    expect(parseCart("Back to the Future II\nBTTF III")).toEqual([
+      { kind: "saga", episode: 2 },
+      { kind: "saga", episode: 3 },
+    ]);
+  });
+
+  it("ignores punctuation in saga titles", () => {
+    expect(parseCart("Back to the Future: Part II\nB.T.T.F. 3")).toEqual([
+      { kind: "saga", episode: 2 },
+      { kind: "saga", episode: 3 },
+    ]);
+  });
+
   it.each([
     "Back to the Futur 1",
     "Back to the Future 4",
-    "Back to the Future",
-    "BTTF 1",
-    "Back to the Future II",
+    "Back to the Future 12",
+    "Coffret Back to the Future 1",
+    "BTTF",
     "Retour vers le futur 2",
   ])("reads %j as another movie", (title) => {
     expect(parseCart(title)).toEqual([{ kind: "other", title }]);
