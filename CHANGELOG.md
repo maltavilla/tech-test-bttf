@@ -8,6 +8,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Ajouté
 
+- Bouton « Nouveau client » : il vide le panier et remet le curseur dans la saisie. Le curseur y est aussi à l'ouverture de la page.
 - Sous le libellé du panier, une aide donne des exemples de titres à saisir : « Back to the Future 1 », « Back to the Future Part II », « La chèvre ».
 - Les titres proches de la saga mais non reconnus (faute de frappe, volet absent du catalogue, titre français) sont marqués « À vérifier », avec un avertissement sous le détail. Ils restent facturés comme d'autres films.
 

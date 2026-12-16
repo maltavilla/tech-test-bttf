@@ -209,6 +209,7 @@ Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par déci
 
 - Panier vide → message « Le panier est vide. ».
 - Une aide, reliée au panier pour les lecteurs d'écran, donne des exemples de titres.
+- Le curseur est dans le panier à l'ouverture ; « Nouveau client » vide le panier et y remet le curseur.
 - Saisir un panier affiche le détail et le bon total, dans une région annoncée aux lecteurs d'écran.
 - Un titre proche de la saga affiche « À vérifier » et un avertissement.
 

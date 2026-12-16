@@ -43,6 +43,26 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
+  it("puts the cursor in the cart when the page opens", () => {
+    render(<App />);
+
+    expect(screen.getByLabelText("Panier, un film par ligne")).toBe(
+      document.activeElement,
+    );
+  });
+
+  it("empties the cart for a new customer, ready to type", async () => {
+    const user = await typeCart(["BTTF 1", "La chèvre"]);
+
+    await user.click(screen.getByRole("button", { name: "Nouveau client" }));
+
+    const cart = screen.getByLabelText<HTMLTextAreaElement>(
+      "Panier, un film par ligne",
+    );
+    expect(cart.value).toBe("");
+    expect(cart).toBe(document.activeElement);
+  });
+
   it("says that the cart is empty before anything is typed", () => {
     render(<App />);
 

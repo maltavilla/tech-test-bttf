@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formatPrice } from "./format-price";
 import { cents, SAGA_TITLE, type Cents } from "./pricing/catalog";
 import { computePrice } from "./pricing/compute-price";
@@ -13,10 +13,16 @@ const CATEGORIES = {
 
 export function App() {
   const [cartText, setCartText] = useState("");
+  const cartRef = useRef<HTMLTextAreaElement>(null);
   const price = computePrice(parseCart(cartText));
   const linesToCheck = price.lines.filter(
     (line) => line.movie.kind === "lookalike",
   ).length;
+
+  function startNewCustomer() {
+    setCartText("");
+    cartRef.current?.focus();
+  }
 
   return (
     <div className="min-h-screen bg-slate-100 pb-32 text-slate-900 md:pb-0">
@@ -40,6 +46,8 @@ export function App() {
             </p>
             <textarea
               id="cart"
+              ref={cartRef}
+              autoFocus
               aria-describedby="cart-help"
               rows={10}
               placeholder={"Back to the Future 1\nLa chèvre"}
@@ -47,6 +55,13 @@ export function App() {
               onChange={(event) => setCartText(event.target.value)}
               className="mt-3 w-full resize-y rounded-lg border border-slate-300 p-3 focus:outline-2 focus:outline-offset-2 focus:outline-amber-600"
             />
+            <button
+              type="button"
+              onClick={startNewCustomer}
+              className="mt-3 rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-700 focus:outline-2 focus:outline-offset-2 focus:outline-amber-600"
+            >
+              Nouveau client
+            </button>
           </section>
 
           <section className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
