@@ -32,6 +32,12 @@ function totalText() {
 }
 
 describe("App", () => {
+  it("says that the cart is empty before anything is typed", () => {
+    render(<App />);
+
+    expect(tableLines()).toContain("Le panier est vide.");
+  });
+
   it("shows the price breakdown of the typed cart", async () => {
     await typeCart([
       "Back to the Future 1",

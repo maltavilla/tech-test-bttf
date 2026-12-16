@@ -207,6 +207,7 @@ Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par déci
 
 **Interface (`App.test.tsx`)**
 
+- Panier vide → message « Le panier est vide. ».
 - Saisir un panier affiche le détail et le bon total, dans une région annoncée aux lecteurs d'écran.
 - Un titre proche de la saga affiche « À vérifier » et un avertissement.
 
