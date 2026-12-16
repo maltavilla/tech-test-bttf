@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { formatPrice } from "./format-price";
 import {
+  cents,
   OTHER_MOVIE_PRICE,
   SAGA_DVD_PRICE,
   SAGA_TITLE,
@@ -111,7 +112,7 @@ export function App() {
                 {price.discount > 0 && (
                   <SummaryRow
                     label={`Remise de ${price.discountPercent} % sur la saga`}
-                    amount={-price.discount}
+                    amount={cents(-price.discount)}
                   />
                 )}
                 <SummaryRow

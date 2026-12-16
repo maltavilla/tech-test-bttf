@@ -142,7 +142,7 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 ├── eslint.config.js
 └── src/
     ├── pricing/
-    │   ├── catalog.ts        # volets, prix, paliers de remise : seul fichier à modifier
+    │   ├── catalog.ts        # types Movie et Cents, volets, prix, paliers : seul fichier à modifier
     │   ├── parse-cart.ts     # texte saisi → liste de films typés
     │   ├── parse-cart.test.ts
     │   ├── compute-price.ts  # liste de films → détail du prix, en centimes
@@ -252,7 +252,7 @@ Une autre équipe doit pouvoir reprendre et faire évoluer le projet. Code, test
 
 ### Types et valeurs
 
-- Les prix sont toujours des entiers en centimes, jamais une chaîne ni un décimal. L'alias de type `Cents` le rend lisible dans les signatures.
+- Les prix sont toujours des entiers en centimes, jamais une chaîne ni un décimal. Le type `Cents`, créé par `cents()`, le rend lisible dans les signatures et refuse un nombre ordinaire, par exemple un montant en euros.
 - Le texte saisi devient des données typées dès la lecture du panier. La suite du code ne manipule plus de texte brut.
 - La mise en forme en euros se fait uniquement à l'affichage, avec `Intl.NumberFormat` en `fr-FR`.
 

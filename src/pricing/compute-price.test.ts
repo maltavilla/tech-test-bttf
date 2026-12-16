@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeDiscount, computePrice } from "./compute-price";
-import type { Movie } from "./parse-cart";
+import { cents, type Movie } from "./catalog";
 
 const episode = (number: number): Movie => ({ kind: "saga", episode: number });
 const otherMovie = (title: string): Movie => ({ kind: "other", title });
@@ -70,10 +70,10 @@ describe("computePrice", () => {
 describe("computeDiscount", () => {
   it("rounds a discount that is not a whole number of cents to the nearest cent", () => {
     // 10% of two DVDs at €12.99 is 259.8 cents.
-    expect(computeDiscount(2598, 10)).toBe(260);
+    expect(computeDiscount(cents(2598), 10)).toBe(260);
   });
 
   it("rounds half a cent up, in favor of the customer", () => {
-    expect(computeDiscount(1005, 10)).toBe(101);
+    expect(computeDiscount(cents(1005), 10)).toBe(101);
   });
 });

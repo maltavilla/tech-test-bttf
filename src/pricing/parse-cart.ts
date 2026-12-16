@@ -1,7 +1,9 @@
-import { SAGA_EPISODES, SAGA_SHORT_TITLE, SAGA_TITLE } from "./catalog";
-
-export type Movie =
-  { kind: "saga"; episode: number } | { kind: "other"; title: string };
+import {
+  SAGA_EPISODES,
+  SAGA_SHORT_TITLE,
+  SAGA_TITLE,
+  type Movie,
+} from "./catalog";
 
 // As on the boxes, "Part II", for up to nine episodes.
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];

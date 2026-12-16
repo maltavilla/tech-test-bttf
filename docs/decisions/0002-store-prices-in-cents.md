@@ -8,7 +8,7 @@ En JavaScript, les nombres à virgule donnent des erreurs d'arrondi : `0.1 + 0.2
 
 ## Décision
 
-Tous les montants sont des entiers en centimes, typés avec l'alias `Cents`. Un DVD de la saga vaut 1500. La conversion en euros se fait uniquement à l'affichage, avec `Intl.NumberFormat` en `fr-FR`, toujours avec les centimes : « 36,00 € » plutôt que « 36 », car un total peut ne pas être entier (40,50 €).
+Tous les montants sont des entiers en centimes, du type `Cents` : un nombre marqué, créé par `cents()`, qu'un nombre ordinaire ne peut pas remplacer. Un DVD de la saga vaut `cents(1500)`. La conversion en euros se fait uniquement à l'affichage, avec `Intl.NumberFormat` en `fr-FR`, toujours avec les centimes : « 36,00 € » plutôt que « 36 », car un total peut ne pas être entier (40,50 €).
 
 ## Conséquences
 

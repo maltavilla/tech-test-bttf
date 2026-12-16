@@ -52,7 +52,7 @@ Chaque décision a sa fiche dans [`docs/decisions/`](docs/decisions/) : contexte
 ```
 src/
 ├── pricing/              # logique métier pure, sans React
-│   ├── catalog.ts        # volets, prix, paliers de remise
+│   ├── catalog.ts        # types Movie et Cents, volets, prix, paliers de remise
 │   ├── parse-cart.ts     # texte saisi → liste de films typés
 │   └── compute-price.ts  # films → détail du prix, en centimes
 ├── format-price.ts       # centimes → « 40,50 € »
@@ -68,7 +68,7 @@ Les tests sont à côté du code qu'ils vérifient (`*.test.ts`, `*.test.tsx`). 
 
 Tout se passe dans [`src/pricing/catalog.ts`](src/pricing/catalog.ts).
 
-- **Changer un prix** : modifier `SAGA_DVD_PRICE` ou `OTHER_MOVIE_PRICE`, en centimes (12 € s'écrit `1200`).
+- **Changer un prix** : modifier `SAGA_DVD_PRICE` ou `OTHER_MOVIE_PRICE`, en centimes (12 € s'écrit `cents(1200)`).
 - **Ajouter un volet** : ajouter son numéro dans `SAGA_EPISODES`, par exemple `[1, 2, 3, 4]`.
 - **Ajouter un palier** : ajouter une ligne dans `DISCOUNT_TIERS`, par exemple `{ differentEpisodes: 4, percent: 30 }`. Sans nouveau palier, un panier de 4 volets différents garde la meilleure remise atteinte (20 %).
 

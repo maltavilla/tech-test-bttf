@@ -1,10 +1,11 @@
 import {
+  cents,
   DISCOUNT_TIERS,
   OTHER_MOVIE_PRICE,
   SAGA_DVD_PRICE,
   type Cents,
+  type Movie,
 } from "./catalog";
-import type { Movie } from "./parse-cart";
 
 export type PriceBreakdown = {
   sagaSubtotal: Cents;
@@ -20,23 +21,23 @@ export function computePrice(movies: Movie[]): PriceBreakdown {
   );
   const otherMoviesCount = movies.length - sagaEpisodes.length;
 
-  const sagaSubtotal = sagaEpisodes.length * SAGA_DVD_PRICE;
+  const sagaSubtotal = cents(sagaEpisodes.length * SAGA_DVD_PRICE);
   const discountPercent = findDiscountPercent(new Set(sagaEpisodes).size);
   const discount = computeDiscount(sagaSubtotal, discountPercent);
-  const otherMoviesSubtotal = otherMoviesCount * OTHER_MOVIE_PRICE;
+  const otherMoviesSubtotal = cents(otherMoviesCount * OTHER_MOVIE_PRICE);
 
   return {
     sagaSubtotal,
     discountPercent,
     discount,
     otherMoviesSubtotal,
-    total: sagaSubtotal - discount + otherMoviesSubtotal,
+    total: cents(sagaSubtotal - discount + otherMoviesSubtotal),
   };
 }
 
 // Rounded once, on the saga subtotal: see docs/decisions/0004-round-discount-to-nearest-cent.md.
 export function computeDiscount(subtotal: Cents, percent: number): Cents {
-  return Math.round((subtotal * percent) / 100);
+  return cents(Math.round((subtotal * percent) / 100));
 }
 
 function findDiscountPercent(differentEpisodes: number): number {
