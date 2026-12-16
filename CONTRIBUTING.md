@@ -114,7 +114,7 @@ Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix as
 | ESLint + Prettier           | Style homogène dès le départ. Prettier garde ses réglages par défaut.                                                         |
 | GitHub Actions              | CI minimale : lint, format, tests et build à chaque push.                                                                     |
 
-Node 26 (LTS), fixé par `.nvmrc` et le champ `engines` du `package.json`.
+Node 26 (LTS) pour développer, fixé par `.nvmrc`. Le champ `engines` du `package.json` accepte aussi Node 22 et 24, les autres versions LTS prises en charge par les dépendances ; la CI vérifie les trois.
 
 Pas de Next.js : [ADR 0001](docs/decisions/0001-use-vite-instead-of-nextjs.md).
 

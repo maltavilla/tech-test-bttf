@@ -4,15 +4,17 @@ Outil de caisse pour une boutique de DVD : le vendeur saisit le panier, un titre
 
 ## Démarrer
 
-Prérequis : Node 26 (version fixée dans `.nvmrc`).
+Prérequis : Node.js 22 (22.22 ou plus), 24 (24.15 ou plus) ou 26. La version de référence, 26, est fixée dans `.nvmrc` : avec [nvm](https://github.com/nvm-sh/nvm), `nvm install` l'installe si besoin et l'active.
 
 ```sh
 git clone https://github.com/maltavilla/tech-test-bttf.git
 cd tech-test-bttf
-nvm use
-npm install
+nvm install
+npm ci
 npm run dev
 ```
+
+`npm ci` installe exactement les versions de `package-lock.json`.
 
 | Commande         | Rôle                                                          |
 | ---------------- | ------------------------------------------------------------- |
@@ -22,7 +24,7 @@ npm run dev
 | `npm run format` | Formate tout le projet avec Prettier                          |
 | `npm run build`  | Vérification des types, puis build de production dans `dist/` |
 
-La CI GitHub Actions lance lint, tests et build à chaque push.
+La CI GitHub Actions lance lint, tests et build sur Node 22, 24 et 26 à chaque push.
 
 ## Règles métier
 
