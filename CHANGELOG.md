@@ -1,0 +1,13 @@
+# Journal des modifications
+
+Les évolutions notables du projet sont notées ici.
+
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
+
+## [1.0.0] - 2026-12-16
+
+### Ajouté
+
+- Lecture du panier : un titre par ligne, lignes vides ignorées, casse et espaces en trop sans effet. Seul « Back to the Future N » est reconnu comme un volet de la saga ; tout autre titre est un autre film.
+- Calcul du prix : 15 € par DVD de la saga, remise de 10 % sur tous ces DVD avec 2 volets différents et de 20 % avec 3 volets, 20 € par autre film. Montants en centimes, remise arrondie au centime le plus proche.
+- Écran de caisse : le prix se met à jour pendant la saisie. Chaque ligne affiche le titre compris, sa catégorie et son prix, puis viennent le sous-total de la saga, la remise, les autres films et le total en euros.

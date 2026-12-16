@@ -1,0 +1,47 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it } from "vitest";
+import { App } from "./App";
+
+afterEach(cleanup);
+
+async function typeCart(lines: string[]) {
+  render(<App />);
+  await userEvent.type(
+    screen.getByLabelText("Panier, un film par ligne"),
+    lines.join("{enter}"),
+  );
+}
+
+// Each table row as one line of text. Intl puts a no-break space before "€":
+// it becomes a plain space so the expected values stay readable.
+function tableLines() {
+  return screen.getAllByRole<HTMLTableRowElement>("row").map((row) =>
+    Array.from(row.cells, (cell) => cell.textContent)
+      .join(" ")
+      .replace(/\s+/g, " "),
+  );
+}
+
+describe("App", () => {
+  it("shows the price breakdown of the typed cart", async () => {
+    await typeCart([
+      "Back to the Future 1",
+      "Back to the Future 2",
+      "Back to the Future 3",
+      "La chèvre",
+    ]);
+
+    expect(tableLines()).toContain("Sous-total saga 45,00 €");
+    expect(tableLines()).toContain("Remise de 20 % sur la saga -9,00 €");
+    expect(tableLines()).toContain("Autres films 20,00 €");
+    expect(tableLines()).toContain("Total 56,00 €");
+  });
+
+  it("shows how each line of the cart was read", async () => {
+    await typeCart(["back to the future 1", "La chèvre"]);
+
+    expect(tableLines()).toContain("Back to the Future 1 Saga 15,00 €");
+    expect(tableLines()).toContain("La chèvre Autre film 20,00 €");
+  });
+});
