@@ -147,6 +147,7 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
     │   ├── parse-cart.test.ts
     │   ├── compute-price.ts  # liste de films → détail du prix, en centimes
     │   ├── compute-price.test.ts
+    │   ├── discount-rounding.test.ts  # arrondi de la remise, avec un DVD à 12,99 €
     │   └── brief-examples.test.ts  # exemples de l'énoncé, du texte saisi au total
     ├── format-price.ts       # centimes → « 40,50 € »
     ├── App.tsx               # saisie et affichage du détail
@@ -182,7 +183,11 @@ Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par déci
 - Doublon sans second volet (Back to the Future 1 deux fois → 30 €, aucune remise).
 - Deux volets différents avec un doublon (Back to the Future 1 deux fois et Back to the Future 2 → 40,50 €).
 - Deux exemplaires de chacun des 3 volets → 72 €.
-- Remise arrondie au centime le plus proche quand elle ne tombe pas juste.
+
+**Arrondi de la remise (`discount-rounding.test.ts`)**, avec un DVD de la saga à 12,99 €
+
+- Remise arrondie au centime le plus proche, vers le haut comme vers le bas.
+- Un demi-centime arrondi en faveur du client.
 
 **Exemples de l'énoncé (`brief-examples.test.ts`)**
 

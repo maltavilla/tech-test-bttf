@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { computeDiscount, computePrice } from "./compute-price";
-import { cents, type Movie } from "./catalog";
+import type { Movie } from "./catalog";
+import { computePrice } from "./compute-price";
 
 const episode = (number: number): Movie => ({ kind: "saga", episode: number });
 const otherMovie = (title: string): Movie => ({ kind: "other", title });
@@ -74,16 +74,5 @@ describe("computePrice", () => {
       { movie: otherMovie("La chèvre"), price: 2000 },
       { movie: episode(3), price: 1500 },
     ]);
-  });
-});
-
-describe("computeDiscount", () => {
-  it("rounds a discount that is not a whole number of cents to the nearest cent", () => {
-    // 10% of two DVDs at €12.99 is 259.8 cents.
-    expect(computeDiscount(cents(2598), 10)).toBe(260);
-  });
-
-  it("rounds half a cent up, in favor of the customer", () => {
-    expect(computeDiscount(cents(1005), 10)).toBe(101);
   });
 });

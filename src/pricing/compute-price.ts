@@ -41,7 +41,7 @@ export function computePrice(movies: Movie[]): PriceBreakdown {
 }
 
 // Rounded once, on the saga subtotal: see docs/decisions/0004-round-discount-to-nearest-cent.md.
-export function computeDiscount(subtotal: Cents, percent: number): Cents {
+function computeDiscount(subtotal: Cents, percent: number): Cents {
   return cents(Math.round((subtotal * percent) / 100));
 }
 
