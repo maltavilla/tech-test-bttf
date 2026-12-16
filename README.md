@@ -99,6 +99,6 @@ Proposées au client, non construites :
 - **Nouvelle décision** : une fiche numérotée dans `docs/decisions/`, au même format que les autres, puis un lien dans la section « Décisions » de ce README. Une décision qui change donne une nouvelle fiche ; l'ancienne reste, marquée « remplacée ».
 - **Changement de comportement** : une ligne dans le [`CHANGELOG.md`](CHANGELOG.md).
 
-## Licence
+## Droits
 
-[MIT](LICENSE)
+Code réalisé pour le client, la boutique de DVD. Les droits d'utilisation relèvent du contrat passé avec lui : ce dépôt n'accorde aucune licence de réutilisation.

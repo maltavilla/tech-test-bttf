@@ -130,7 +130,6 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 ├── CONTRIBUTING.md
 ├── README.md
 ├── CHANGELOG.md
-├── LICENSE
 ├── docs/decisions/           # une ADR par décision importante
 ├── .nvmrc
 ├── .github/workflows/ci.yml
