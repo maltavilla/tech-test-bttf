@@ -57,13 +57,23 @@ describe("computePrice", () => {
   it("details the saga subtotal, the discount and the other movies", () => {
     const cart = [episode(1), episode(2), episode(3), otherMovie("La chèvre")];
 
-    expect(computePrice(cart)).toEqual({
+    expect(computePrice(cart)).toMatchObject({
       sagaSubtotal: 4500,
       discountPercent: 20,
       discount: 900,
       otherMoviesSubtotal: 2000,
       total: 5600,
     });
+  });
+
+  it("gives each line of the cart its price before discount", () => {
+    const cart = [episode(2), otherMovie("La chèvre"), episode(3)];
+
+    expect(computePrice(cart).lines).toEqual([
+      { movie: episode(2), price: 1500 },
+      { movie: otherMovie("La chèvre"), price: 2000 },
+      { movie: episode(3), price: 1500 },
+    ]);
   });
 });
 

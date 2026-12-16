@@ -8,6 +8,7 @@ import {
 } from "./catalog";
 
 export type PriceBreakdown = {
+  lines: { movie: Movie; price: Cents }[];
   sagaSubtotal: Cents;
   discountPercent: number;
   discount: Cents;
@@ -27,6 +28,10 @@ export function computePrice(movies: Movie[]): PriceBreakdown {
   const otherMoviesSubtotal = cents(otherMoviesCount * OTHER_MOVIE_PRICE);
 
   return {
+    lines: movies.map((movie) => ({
+      movie,
+      price: priceBeforeDiscount(movie),
+    })),
     sagaSubtotal,
     discountPercent,
     discount,
@@ -38,6 +43,10 @@ export function computePrice(movies: Movie[]): PriceBreakdown {
 // Rounded once, on the saga subtotal: see docs/decisions/0004-round-discount-to-nearest-cent.md.
 export function computeDiscount(subtotal: Cents, percent: number): Cents {
   return cents(Math.round((subtotal * percent) / 100));
+}
+
+function priceBeforeDiscount(movie: Movie): Cents {
+  return movie.kind === "saga" ? SAGA_DVD_PRICE : OTHER_MOVIE_PRICE;
 }
 
 function findDiscountPercent(differentEpisodes: number): number {

@@ -1,33 +1,18 @@
 import { useState } from "react";
 import { formatPrice } from "./format-price";
-import {
-  cents,
-  OTHER_MOVIE_PRICE,
-  SAGA_DVD_PRICE,
-  SAGA_TITLE,
-  type Cents,
-} from "./pricing/catalog";
+import { cents, SAGA_TITLE, type Cents } from "./pricing/catalog";
 import { computePrice } from "./pricing/compute-price";
 import { parseCart } from "./pricing/parse-cart";
 
 // The badge color lets the seller spot a title that was not read as the saga.
 const CATEGORIES = {
-  saga: {
-    label: "Saga",
-    price: SAGA_DVD_PRICE,
-    badge: "bg-amber-100 text-amber-800",
-  },
-  other: {
-    label: "Autre film",
-    price: OTHER_MOVIE_PRICE,
-    badge: "bg-slate-100 text-slate-700",
-  },
+  saga: { label: "Saga", badge: "bg-amber-100 text-amber-800" },
+  other: { label: "Autre film", badge: "bg-slate-100 text-slate-700" },
 };
 
 export function App() {
   const [cartText, setCartText] = useState("");
-  const movies = parseCart(cartText);
-  const price = computePrice(movies);
+  const price = computePrice(parseCart(cartText));
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
@@ -74,21 +59,21 @@ export function App() {
                 </tr>
               </thead>
               <tbody>
-                {movies.length === 0 && (
+                {price.lines.length === 0 && (
                   <tr>
                     <td colSpan={3} className="py-6 text-center text-slate-500">
                       Le panier est vide.
                     </td>
                   </tr>
                 )}
-                {movies.map((movie, index) => {
-                  const category = CATEGORIES[movie.kind];
+                {price.lines.map((line, index) => {
+                  const category = CATEGORIES[line.movie.kind];
                   return (
                     <tr key={index} className="border-b border-slate-100">
                       <td className="py-2 pr-3">
-                        {movie.kind === "saga"
-                          ? `${SAGA_TITLE} ${movie.episode}`
-                          : movie.title}
+                        {line.movie.kind === "saga"
+                          ? `${SAGA_TITLE} ${line.movie.episode}`
+                          : line.movie.title}
                       </td>
                       <td className="py-2">
                         <span
@@ -98,7 +83,7 @@ export function App() {
                         </span>
                       </td>
                       <td className="py-2 text-right whitespace-nowrap tabular-nums">
-                        {formatPrice(category.price)}
+                        {formatPrice(line.price)}
                       </td>
                     </tr>
                   );
