@@ -32,6 +32,17 @@ function totalText() {
 }
 
 describe("App", () => {
+  it("gives examples of titles to type, linked to the cart", () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole("textbox", {
+        name: "Panier, un film par ligne",
+        description: /« Back to the Future 1 », « Back to the Future Part II »/,
+      }),
+    ).toBeTruthy();
+  });
+
   it("says that the cart is empty before anything is typed", () => {
     render(<App />);
 

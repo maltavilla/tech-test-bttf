@@ -34,8 +34,13 @@ export function App() {
             <label htmlFor="cart" className="block font-semibold">
               Panier, un film par ligne
             </label>
+            <p id="cart-help" className="mt-1 text-sm text-slate-600">
+              Par exemple « Back to the Future 1 », « Back to the Future Part II
+              » ou « La chèvre ».
+            </p>
             <textarea
               id="cart"
+              aria-describedby="cart-help"
               rows={10}
               placeholder={"Back to the Future 1\nLa chèvre"}
               value={cartText}
