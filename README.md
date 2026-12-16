@@ -24,7 +24,7 @@ npm run dev
 | `npm run format` | Formate tout le projet avec Prettier                          |
 | `npm run build`  | Vérification des types, puis build de production dans `dist/` |
 
-La CI GitHub Actions lance lint, tests et build sur Node 22, 24 et 26 à chaque push.
+La CI GitHub Actions lance lint, tests et build sur Node 22, 24 et 26 à chaque pull request et à chaque push sur `main`.
 
 ## Règles métier
 
@@ -47,6 +47,7 @@ Chaque décision a sa fiche dans [`docs/decisions/`](docs/decisions/) : contexte
 - [0006. Styler l'interface avec Tailwind CSS](docs/decisions/0006-style-with-tailwind.md)
 - [0007. Reconnaître les titres des boîtiers et la forme courte](docs/decisions/0007-recognize-box-titles-and-short-form.md)
 - [0008. Signaler les titres proches de la saga](docs/decisions/0008-flag-lines-to-check.md)
+- [0009. Passer par des pull requests](docs/decisions/0009-work-through-pull-requests.md)
 
 ## Structure du projet
 
@@ -93,6 +94,7 @@ Proposées au client, non construites :
 
 ## Contribuer
 
+- **Branches** : pas de push direct sur `main`. Chaque changement part d'une branche courte et passe par une pull request, qui suit le [modèle](.github/pull_request_template.md). La fusion attend la CI verte.
 - **Commits** : un sujet par commit, au format Conventional Commits (`feat`, `fix`, `test`, `docs`, `chore`, `refactor`), titre en anglais à l'impératif et de moins de 72 caractères.
 - **Tests** : `npm test`. Un test vérifie un seul comportement, décrit dans son nom. Avant de le garder, cassez le code qu'il protège et vérifiez qu'il échoue.
 - **Avant de pousser** : `npm run lint`, `npm test` et `npm run build` doivent passer.

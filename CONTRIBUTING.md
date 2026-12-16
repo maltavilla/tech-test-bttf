@@ -112,7 +112,7 @@ Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix as
 | React Testing Library       | Un ou deux tests de l'interface, centrés sur le comportement.                                                                 |
 | Tailwind CSS                | Style de l'interface en classes utilitaires, palette par défaut. Voir [ADR 0006](docs/decisions/0006-style-with-tailwind.md). |
 | ESLint + Prettier           | Style homogène dès le départ. Prettier garde ses réglages par défaut.                                                         |
-| GitHub Actions              | CI minimale : lint, format, tests et build à chaque push.                                                                     |
+| GitHub Actions              | CI : lint, format, tests et build à chaque pull request et à chaque push sur `main`.                                          |
 
 Node 26 (LTS) pour développer, fixé par `.nvmrc`. Le champ `engines` du `package.json` accepte aussi Node 22 et 24, les autres versions LTS prises en charge par les dépendances ; la CI vérifie les trois.
 
@@ -133,6 +133,7 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 ├── docs/decisions/           # une ADR par décision importante
 ├── .nvmrc
 ├── .github/workflows/ci.yml
+├── .github/pull_request_template.md
 ├── index.html
 ├── public/favicon.svg        # icône de l'onglet
 ├── package.json
@@ -222,7 +223,7 @@ Une autre équipe doit pouvoir reprendre et faire évoluer le projet. Code, test
 
 - Avant de coder : proposer un plan court et le faire valider par le mainteneur.
 - Après chaque changement : lint, tests et build passent, puis un résumé court de ce qui a changé et pourquoi.
-- On travaille directement sur `main` (un seul mainteneur) : pas de branche, pas de pull request. Pas de réécriture d'un historique déjà publié.
+- Chaque changement passe par une branche courte et une pull request vers `main` ([ADR 0009](docs/decisions/0009-work-through-pull-requests.md)) : la CI doit être verte avant la fusion. Pas de réécriture d'un historique déjà publié.
 
 ### Commits
 
