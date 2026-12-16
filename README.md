@@ -46,6 +46,7 @@ Chaque décision a sa fiche dans [`docs/decisions/`](docs/decisions/) : contexte
 - [0005. Centraliser les prix et les paliers dans catalog.ts](docs/decisions/0005-centralize-pricing-in-catalog.md)
 - [0006. Styler l'interface avec Tailwind CSS](docs/decisions/0006-style-with-tailwind.md)
 - [0007. Reconnaître les titres des boîtiers et la forme courte](docs/decisions/0007-recognize-box-titles-and-short-form.md)
+- [0008. Signaler les titres proches de la saga](docs/decisions/0008-flag-lines-to-check.md)
 
 ## Structure du projet
 

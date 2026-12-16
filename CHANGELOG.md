@@ -6,6 +6,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+### Ajouté
+
+- Les titres proches de la saga mais non reconnus (faute de frappe, volet absent du catalogue, titre français) sont marqués « À vérifier », avec un avertissement sous le détail. Ils restent facturés comme d'autres films.
+
 ### Modifié
 
 - Le projet tourne sur Node 22, 24 et 26, et plus seulement sur Node 26 ; la CI vérifie les trois versions.

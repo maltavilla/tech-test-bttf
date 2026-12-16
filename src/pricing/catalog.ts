@@ -7,12 +7,18 @@ export function cents(amount: number): Cents {
   return amount as Cents;
 }
 
+// A lookalike resembles the saga without being a recognized title: it is
+// charged as another movie and flagged for the seller to check.
 export type Movie =
-  { kind: "saga"; episode: number } | { kind: "other"; title: string };
+  | { kind: "saga"; episode: number }
+  | { kind: "other"; title: string }
+  | { kind: "lookalike"; title: string };
 
 export const SAGA_TITLE = "Back to the Future";
 // Usual short form of the saga's title, as in "BTTF 1".
 export const SAGA_SHORT_TITLE = "BTTF";
+// French title: not recognized, only flagged as a line to check.
+export const SAGA_FRENCH_TITLE = "Retour vers le futur";
 export const SAGA_EPISODES = [1, 2, 3];
 
 export const SAGA_DVD_PRICE = cents(1500);

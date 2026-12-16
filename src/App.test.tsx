@@ -45,4 +45,11 @@ describe("App", () => {
     expect(tableLines()).toContain("Back to the Future 2 Saga 15,00 €");
     expect(tableLines()).toContain("La chèvre Autre film 20,00 €");
   });
+
+  it("flags a title that looks like the saga but is not recognized", async () => {
+    await typeCart(["Back to the Futur 2"]);
+
+    expect(tableLines()).toContain("Back to the Futur 2 À vérifier 20,00 €");
+    expect(screen.getByText(/1 ligne à vérifier/)).toBeTruthy();
+  });
 });

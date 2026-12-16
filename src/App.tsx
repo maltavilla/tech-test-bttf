@@ -8,11 +8,15 @@ import { parseCart } from "./pricing/parse-cart";
 const CATEGORIES = {
   saga: { label: "Saga", badge: "bg-amber-100 text-amber-800" },
   other: { label: "Autre film", badge: "bg-slate-100 text-slate-700" },
+  lookalike: { label: "À vérifier", badge: "bg-red-100 text-red-800" },
 };
 
 export function App() {
   const [cartText, setCartText] = useState("");
   const price = computePrice(parseCart(cartText));
+  const linesToCheck = price.lines.filter(
+    (line) => line.movie.kind === "lookalike",
+  ).length;
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
@@ -114,11 +118,21 @@ export function App() {
                 </tr>
               </tfoot>
             </table>
+            {linesToCheck > 0 && (
+              <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+                {linesToCheckWarning(linesToCheck)}
+              </p>
+            )}
           </section>
         </div>
       </main>
     </div>
   );
+}
+
+function linesToCheckWarning(count: number): string {
+  const s = count > 1 ? "s" : "";
+  return `${count} ligne${s} à vérifier : facturée${s} comme autre film. Corrigez le titre s'il s'agit d'un volet de la saga.`;
 }
 
 function SummaryRow({ label, amount }: { label: string; amount: Cents }) {

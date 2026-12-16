@@ -167,7 +167,7 @@ Dépendances validées. Aucune autre n'est ajoutée sans validation explicite.
 3. **Choisir la remise** : 1 volet → 0 %, 2 volets → 10 %, 3 volets → 20 %.
 4. **Total** = (nombre de DVD de la saga × 15 €, moins la remise) + (nombre d'autres films × 20 €).
 
-Montants en centimes ([ADR 0002](docs/decisions/0002-store-prices-in-cents.md)), remise arrondie au centime ([ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md)), prix et paliers dans `catalog.ts` ([ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)), titres reconnus ([ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md)).
+Montants en centimes ([ADR 0002](docs/decisions/0002-store-prices-in-cents.md)), remise arrondie au centime ([ADR 0004](docs/decisions/0004-round-discount-to-nearest-cent.md)), prix et paliers dans `catalog.ts` ([ADR 0005](docs/decisions/0005-centralize-pricing-in-catalog.md)), titres reconnus ([ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md)), titres proches de la saga à vérifier ([ADR 0008](docs/decisions/0008-flag-lines-to-check.md)).
 
 ## 7. Décisions
 
@@ -183,6 +183,7 @@ Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par déci
 - Doublon sans second volet (Back to the Future 1 deux fois → 30 €, aucune remise).
 - Deux volets différents avec un doublon (Back to the Future 1 deux fois et Back to the Future 2 → 40,50 €).
 - Deux exemplaires de chacun des 3 volets → 72 €.
+- Ligne à vérifier → facturée comme autre film, hors remise de la saga.
 
 **Arrondi de la remise (`discount-rounding.test.ts`)**, avec un DVD de la saga à 12,99 €
 
@@ -201,11 +202,13 @@ Les décisions sont dans [`docs/decisions/`](docs/decisions/), une ADR par déci
 - Majuscules et minuscules.
 - Espaces en début, en fin et multiples.
 - Lignes vides ignorées.
-- Titre non reconnu → autre film, y compris « Back to the Future 12 », « Coffret Back to the Future 1 » et « BTTF » seul.
+- Titre proche de la saga → à vérifier : faute de frappe, volet absent du catalogue (« Back to the Future 12 »), « Coffret Back to the Future 1 », « BTTF » seul, titre français.
+- Autre titre → autre film, sans signalement, même à trois fautes d'un titre de la saga (« Bambi »).
 
 **Interface (`App.test.tsx`)**
 
 - Saisir un panier affiche le bon total et le détail.
+- Un titre proche de la saga affiche « À vérifier » et un avertissement.
 
 ## 9. Règles de travail
 

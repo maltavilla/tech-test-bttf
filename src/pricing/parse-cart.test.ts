@@ -103,12 +103,20 @@ describe("parseCart", () => {
 
   it.each([
     "Back to the Futur 1",
+    "Back to teh Future 2",
     "Back to the Future 4",
     "Back to the Future 12",
     "Coffret Back to the Future 1",
     "BTTF",
     "Retour vers le futur 2",
-  ])("reads %j as another movie", (title) => {
-    expect(parseCart(title)).toEqual([{ kind: "other", title }]);
+  ])("flags %j as a line to check", (title) => {
+    expect(parseCart(title)).toEqual([{ kind: "lookalike", title }]);
   });
+
+  it.each(["Back to School", "Le Retour du Jedi", "Futurama", "Bambi"])(
+    "reads %j as another movie, without a flag",
+    (title) => {
+      expect(parseCart(title)).toEqual([{ kind: "other", title }]);
+    },
+  );
 });

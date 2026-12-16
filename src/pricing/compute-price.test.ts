@@ -4,6 +4,7 @@ import { computePrice } from "./compute-price";
 
 const episode = (number: number): Movie => ({ kind: "saga", episode: number });
 const otherMovie = (title: string): Movie => ({ kind: "other", title });
+const lineToCheck = (title: string): Movie => ({ kind: "lookalike", title });
 
 describe("computePrice", () => {
   it("charges 15 € for a single saga DVD", () => {
@@ -28,6 +29,12 @@ describe("computePrice", () => {
     const cart = [episode(1), episode(2), episode(3), otherMovie("La chèvre")];
 
     expect(computePrice(cart).total).toBe(5600);
+  });
+
+  it("charges a line to check as another movie, outside the saga discount", () => {
+    const cart = [episode(1), episode(2), lineToCheck("Back to the Futur 3")];
+
+    expect(computePrice(cart).total).toBe(4700);
   });
 
   it("returns 0 for an empty cart", () => {
