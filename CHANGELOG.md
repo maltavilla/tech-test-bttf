@@ -19,6 +19,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ### Corrigé
 
+- Les colonnes du détail ne bougent plus pendant la saisie ; un titre long passe à la ligne.
 - Les titres des boîtiers (« Back to the Future Part II »), la forme courte « BTTF 1 », les chiffres romains et la ponctuation (« B.T.T.F. 3 ») sont reconnus comme des volets de la saga. Ils étaient facturés comme d'autres films à 20 €.
 
 ## [1.0.0] - 2026-12-16

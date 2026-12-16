@@ -65,10 +65,16 @@ export function App() {
           </section>
 
           <section className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
-            <table className="w-full text-left text-sm sm:text-base">
+            {/* Fixed column widths: the columns do not move while the seller types. */}
+            <table className="w-full table-fixed text-left text-sm sm:text-base">
               <caption className="mb-3 text-left text-base font-semibold">
                 Détail du prix
               </caption>
+              <colgroup>
+                <col />
+                <col className="w-20 sm:w-24" />
+                <col className="w-20 sm:w-24" />
+              </colgroup>
               <thead className="text-sm text-slate-500">
                 <tr className="border-b border-slate-200">
                   <th scope="col" className="pb-2 font-medium">
@@ -92,9 +98,11 @@ export function App() {
                 )}
                 {price.lines.map((line, index) => {
                   const category = CATEGORIES[line.movie.kind];
+                  // A row only shows its line and keeps no state: the index
+                  // is a safe key, and two identical lines need no other.
                   return (
                     <tr key={index} className="border-b border-slate-100">
-                      <td className="py-2 pr-3">
+                      <td className="py-2 pr-3 break-words">
                         {line.movie.kind === "saga"
                           ? `${SAGA_TITLE} ${line.movie.episode}`
                           : line.movie.title}
