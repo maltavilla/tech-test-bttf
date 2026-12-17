@@ -6,6 +6,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-17
+
 ### Ajouté
 
 - Bouton « Nouveau client » : il vide le panier et remet le curseur dans la saisie. Le curseur y est aussi à l'ouverture de la page.
