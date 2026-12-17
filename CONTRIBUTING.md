@@ -109,7 +109,7 @@ Simple, testé sur les vrais cas limites, facile à modifier, et chaque choix as
 | TypeScript 6.0, mode strict | Typage du domaine, tourne sur Node. Pas encore TypeScript 7 : typescript-eslint ne le prend pas en charge.                    |
 | React + Vite                | Démarrage instantané, configuration minimale.                                                                                 |
 | Vitest                      | Intégré à Vite, rapide.                                                                                                       |
-| React Testing Library       | Un ou deux tests de l'interface, centrés sur le comportement.                                                                 |
+| React Testing Library       | Tests de l'interface, centrés sur le comportement.                                                                            |
 | Tailwind CSS                | Style de l'interface en classes utilitaires, palette par défaut. Voir [ADR 0006](docs/decisions/0006-style-with-tailwind.md). |
 | ESLint + Prettier           | Style homogène dès le départ. Prettier garde ses réglages par défaut.                                                         |
 | GitHub Actions              | CI : lint, format, tests et build à chaque pull request et à chaque push sur `main`.                                          |

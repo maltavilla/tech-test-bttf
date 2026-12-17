@@ -26,6 +26,23 @@ npm run dev
 
 La CI GitHub Actions lance lint, tests et build sur Node 22, 24 et 26 à chaque pull request et à chaque push sur `main`.
 
+## Utiliser
+
+Saisissez un film par ligne, comme dans les exemples de l'énoncé :
+
+```text
+Back to the Future 1
+Back to the Future 2
+Back to the Future 3
+La chèvre
+```
+
+Le détail ligne par ligne et le total, ici 56,00 €, se mettent à jour pendant la frappe.
+
+- **Titres de la saga** : le numéro du volet s'écrit en chiffres ou en chiffres romains, avec ou sans « Part » comme sur les boîtiers (« Back to the Future Part II »), et la forme courte « BTTF 2 » est acceptée. « Back to the Future » seul est le premier volet. La casse, les espaces et la ponctuation ne comptent pas. Détail : [ADR 0007](docs/decisions/0007-recognize-box-titles-and-short-form.md).
+- **Lignes à vérifier** : un titre proche de la saga mais non reconnu (« Back to the Futur 2 », « Retour vers le futur 2 ») est facturé comme un autre film et marqué « À vérifier ». Corrigez la saisie s'il s'agit d'un volet. Détail : [ADR 0008](docs/decisions/0008-flag-lines-to-check.md).
+- **Nouveau client** : le bouton vide le panier et remet le curseur dans la saisie.
+
 ## Règles métier
 
 1. **Séparer** le panier : DVD « Back to the Future » d'un côté, autres films de l'autre.
@@ -93,6 +110,8 @@ Proposées au client, non construites :
 - Historique des ventes.
 
 ## Contribuer
+
+Le contexte, l'énoncé cité mot pour mot et toutes les règles de travail sont dans [`CONTRIBUTING.md`](CONTRIBUTING.md). L'essentiel :
 
 - **Branches** : pas de push direct sur `main`. Chaque changement part d'une branche courte et passe par une pull request, qui suit le [modèle](.github/pull_request_template.md). La fusion attend la CI verte.
 - **Commits** : un sujet par commit, au format Conventional Commits (`feat`, `fix`, `test`, `docs`, `chore`, `refactor`), titre en anglais à l'impératif et de moins de 72 caractères.
